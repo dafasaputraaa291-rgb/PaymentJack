@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jack Store - Pembayaran</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            opacity: 0.07;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .background-text span {
+            font-size: 8rem;
+            font-weight: 900;
+            color: white;
+            margin: 0 20px;
+            transform: rotate(-15deg);
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .logo {
+            margin-bottom: 20px;
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            color: #1a2a6c;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .payment-method {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .payment-method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .payment-method h2 {
+            color: #1a2a6c;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .dana-icon {
+            color: #00a3e0;
+            font-size: 1.8rem;
+        }
+
+        .qris-icon {
+            color: #ff6b6b;
+            font-size: 1.8rem;
+        }
+
+        .payment-info {
+            margin-top: 15px;
+        }
+
+        .payment-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 15px 0;
+            letter-spacing: 1px;
+            border: 2px dashed #ddd;
+        }
+
+        .payment-name {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .qris-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+        }
+
+        .qris-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .instructions {
+            margin-top: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+            color: #555;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .copy-btn {
+            background: #1a2a6c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #0d1a4a;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .background-text span {
+                font-size: 5rem;
+            }
+            
+            .payment-number {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-text">
+        <span>JACK</span>
+        <span>STORE</span>
+        <span>JACK</span>
+        <span>STORE</span>
+        <span>JACK</span>
+        <span>STORE</span>
+        <span>JACK</span>
+        <span>STORE</span>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <h1>JACK STORE</h1>
+            <p>Pembayaran Mudah & Aman</p>
+        </div>
+
+        <div class="payment-methods">
+            <div class="payment-method">
+                <h2><span class="dana-icon">💳</span> DANA</h2>
+                <div class="payment-info">
+                    <div class="payment-number" id="dana-number">087745141187</div>
+                    <p class="payment-name">A/N: NYEL**</p>
+                    <button class="copy-btn" onclick="copyToClipboard('087745141187')">Salin Nomor</button>
+                </div>
+            </div>
+
+            <div class="payment-method">
+                <h2><span class="qris-icon">📱</span> QRIS</h2>
+                <div class="payment-info">
+                    <div class="qris-image">
+                        <img src="https://files.catbox.moe/mt63jd.jpg" alt="QR Code Jack Store">
+                    </div>
+                    <p class="payment-name">Scan QR Code di atas</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>Instruksi Pembayaran:</h3>
+            <ol>
+                <li>Pilih metode pembayaran DANA atau QRIS</li>
+                <li>Untuk DANA: Salin nomor dan transfer ke nomor yang tertera</li>
+                <li>Untuk QRIS: Scan QR code menggunakan aplikasi e-wallet atau mobile banking</li>
+                <li>Pastikan nominal transfer sesuai dengan pesanan Anda</li>
+                <li>Simpan bukti pembayaran untuk konfirmasi</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert('Nomor DANA berhasil disalin: ' + text);
+            }, function(err) {
+                console.error('Gagal menyalin teks: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
